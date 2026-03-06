@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Snacks - HomeMade Pickles & Snacks{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("{{ url_for('static', filename='images/crispy_snacks_collection.jpg') }}") no-repeat center center/cover;
+        padding: 5rem 0;
+        text-align: center;
+        color: white;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 5rem 0;
+        color: var(--text-light);
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Traditional Snacks</h1>
+        <p>Crispy, crunchy, and irresistible treats perfect for anytime cravings.</p>
+    </div>
+</div>
+
+<div class="container" style="margin-bottom: 5rem;">
+    {% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="{{ url_for('product_detail', product_id=product.product_id) }}" style="color: inherit; text-decoration: none; display: block;">
+                <div class="product-img-container">
+                <span class="product-category" style="color: var(--primary-color);">{{ product.category }}</span>
+                <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}"
+                    class="product-img">
+            </div>
+            </a>
+            <div class="product-details">
+                <a href="{{ url_for('product_detail', product_id=product.product_id) }}" style="color: inherit; text-decoration: none;"><h3 class="product-title">{{ product.name }}</h3></a>
+                <p class="product-desc">{{ product.description }}</p>
+                <div class="product-meta">
+                    <span class="product-price">₹{{ "%.2f"|format(product.price) }}</span>
+                    <form action="{{ url_for('add_to_cart', product_id=product.product_id) }}" method="POST"
+                        class="add-to-cart-form" style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="number" name="quantity" min="1" value="1" style="width: 60px; padding: 0.5rem; border: 1px solid #d6d3d1; border-radius: var(--radius-sm);">
+                        <button type="submit" class="btn btn-primary" title="Add to Cart">
+                            Add to Cart
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-box-open fa-4x" style="margin-bottom: 1.5rem; color: #d6d3d1;"></i>
+        <h2>No products available in this category yet.</h2>
+        <p>Please check back later.</p>
+        <a href="{{ url_for('home') }}" class="btn btn-primary" style="margin-top: 1rem;">Back to Shop</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

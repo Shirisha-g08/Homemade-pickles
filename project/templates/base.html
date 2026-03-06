@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HomeMade Pickles & Snacks{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Flash message styles for base template */
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .flash-message {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 15px 25px;
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease forwards, fadeOut 0.3s ease 4s forwards;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .flash-message.success {
+            border-color: #10b981;
+        }
+
+        .flash-message.error {
+            border-color: #ef4444;
+        }
+
+        .flash-message.warning {
+            border-color: #f59e0b;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <i class="fa-solid fa-jar"></i>
+                TasteTheBest
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('home') }}" class="{% if request.endpoint == 'home' %}active{% endif %}">Shop</a>
+                <a href="{{ url_for('veg_pickles') }}"
+                    class="{% if request.endpoint == 'veg_pickles' %}active{% endif %}">Veg Pickles</a>
+                <a href="{{ url_for('non_veg_pickles') }}"
+                    class="{% if request.endpoint == 'non_veg_pickles' %}active{% endif %}">Non-Veg Pickles</a>
+                <a href="{{ url_for('snacks') }}"
+                    class="{% if request.endpoint == 'snacks' %}active{% endif %}">Snacks</a>
+                <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                <a href="{{ url_for('contact') }}"
+                    class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                {% if user %}
+                <a href="{{ url_for('cart') }}" class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    {% if cart_count > 0 %}
+                    <span class="cart-badge">{{ cart_count }}</span>
+                    {% endif %}
+                </a>
+                <div class="user-dropdown">
+                    <span class="user-name"><i class="fa-regular fa-user"></i> {{ user.name }}</span>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Log In</a>
+                <a href="{{ url_for('signup') }}" class="btn btn-primary">Sign Up</a>
+                {% endif %}
+
+                <!-- Mobile menu toggle -->
+                <button class="mobile-toggle" id="mobile-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="close-menu"><i class="fa-solid fa-xmark"></i></button>
+        <div class="mobile-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('home') }}">Shop Dashboard</a>
+            <a href="{{ url_for('veg_pickles') }}">Veg Pickles</a>
+            <a href="{{ url_for('non_veg_pickles') }}">Non-Veg Pickles</a>
+            <a href="{{ url_for('snacks') }}">Snacks</a>
+            <a href="{{ url_for('about') }}">About Us</a>
+            <a href="{{ url_for('contact') }}">Contact Us</a>
+            {% if user %}
+            <a href="{{ url_for('cart') }}">My Cart ({{ cart_count }})</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">Log In</a>
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {% if category == 'success' %}
+            <i class="fa-solid fa-circle-check"></i>
+            {% elif category == 'error' %}
+            <i class="fa-solid fa-circle-xmark"></i>
+            {% else %}
+            <i class="fa-solid fa-circle-info"></i>
+            {% endif %}
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="{{ url_for('index') }}" class="logo footer-logo">
+                    <i class="fa-solid fa-jar"></i>
+                    TasteTheBest
+                </a>
+                <p>Authentic homemade pickles and snacks made with love, traditional recipes, and pure ingredients.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Shop All</a></li>
+                    <li><a href="{{ url_for('veg_pickles') }}">Veg Pickles</a></li>
+                    <li><a href="{{ url_for('non_veg_pickles') }}">Non-Veg Pickles</a></li>
+                    <li><a href="{{ url_for('snacks') }}">Snacks</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="{{ url_for('about') }}">About Us</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates on new recipes and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HomeMade Pickles & Snacks – Taste The Best. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-toggle').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.add('active');
+        });
+
+        document.getElementById('close-menu').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.remove('active');
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

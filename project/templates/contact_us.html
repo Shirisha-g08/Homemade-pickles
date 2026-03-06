@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - HomeMade Pickles & Snacks{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background-color: var(--primary-light);
+        padding: 4rem 0;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 4rem;
+        margin-bottom: 5rem;
+    }
+
+    .contact-info {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 3rem;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .contact-info h2 {
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-info p {
+        color: #d1fae5;
+        margin-bottom: 3rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary-light);
+        flex-shrink: 0;
+    }
+
+    .info-text h4 {
+        color: white;
+        margin-bottom: 0.25rem;
+        font-family: var(--font-sans);
+        font-size: 1.1rem;
+    }
+
+    .info-text p {
+        color: #d1fae5;
+        margin: 0;
+    }
+
+    .contact-form-container {
+        padding: 1rem 0;
+    }
+
+    .contact-form-container h2 {
+        font-size: 2.2rem;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-color);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.9rem;
+        border: 1px solid #d6d3d1;
+        border-radius: var(--radius-md);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        transition: var(--transition-fast);
+        background-color: #fafaf9;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px var(--primary-light);
+        background-color: #ffffff;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+    @media (max-width: 992px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Get In Touch</h1>
+        <p>Have questions about our products or an order? We'd love to hear from you.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            <p>Fill up the form and our team will get back to you within 24 hours.</p>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div class="info-text">
+                    <h4>Phone</h4>
+                    <p>+91 98765 43210</p>
+                    <p>Mon - Fri, 9am - 6pm</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="info-text">
+                    <h4>Email</h4>
+                    <p>support@tastethebest.com</p>
+                    <p>sales@tastethebest.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-text">
+                    <h4>Location</h4>
+                    <p>123 Pickle Lane, Heritage Food Park</p>
+                    <p>Hyderabad, Telangana 500001</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; display: flex; gap: 1rem;">
+                <a href="#" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i
+                        class="fa-brands fa-facebook"></i></a>
+                <a href="#" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="#" style="color: white; font-size: 1.5rem; transition: 0.3s;"><i
+                        class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form-container">
+            <h2>Send us a Message</h2>
+
+            <form
+                onsubmit="event.preventDefault(); alert('Thank you for your message! We will get back to you soon.'); this.reset();">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label for="fname">First Name</label>
+                        <input type="text" id="fname" class="form-control" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Last Name</label>
+                        <input type="text" id="lname" class="form-control" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john.doe@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" class="form-control" placeholder="How can we help you?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" class="form-control" placeholder="Write your message here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="padding: 1rem 2.5rem; font-size: 1.1rem; margin-top: 1rem;">
+                    Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 0.5rem;"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

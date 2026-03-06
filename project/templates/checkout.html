@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - HomeMade Pickles & Snacks{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background-color: var(--primary-light);
+        padding: 3rem 0;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .checkout-container {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 3rem;
+        margin-bottom: 5rem;
+    }
+
+    .checkout-section {
+        background-color: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 2.5rem;
+        border: 1px solid #f5f5f4;
+        margin-bottom: 2rem;
+    }
+
+    .section-heading {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--secondary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid #e7e5e4;
+        padding-bottom: 0.5rem;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-row .form-group {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .payment-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .payment-option {
+        border: 1px solid #d6d3d1;
+        border-radius: var(--radius-md);
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+        transition: var(--transition-fast);
+    }
+
+    .payment-option:hover,
+    .payment-option.active {
+        border-color: var(--primary-color);
+        background-color: var(--primary-light);
+    }
+
+    .payment-option input[type="radio"] {
+        accent-color: var(--primary-color);
+        width: 18px;
+        height: 18px;
+    }
+
+    .payment-icon {
+        font-size: 1.5rem;
+        color: var(--text-light);
+    }
+
+    .order-summary {
+        background-color: var(--bg-color);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        border: 1px solid #e7e5e4;
+        position: sticky;
+        top: 100px;
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px dashed #d6d3d1;
+    }
+
+    .item-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .item-image {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--radius-sm);
+        object-fit: cover;
+    }
+
+    .item-name {
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .item-qty {
+        color: var(--text-light);
+        font-size: 0.85rem;
+    }
+
+    .totals {
+        margin-top: 1.5rem;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        color: var(--text-light);
+    }
+
+    .total-row.final {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+        border-top: 1px solid #d6d3d1;
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    @media (max-width: 992px) {
+        .checkout-container {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 1.5rem;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <p>Almost there! Complete your details securely.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <!-- Shipping Details -->
+            <div class="checkout-section">
+                <h2 class="section-heading"><i class="fa-solid fa-location-dot"></i> Shipping Information</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fname">First Name</label>
+                        <input type="text" id="fname" class="form-control" required
+                            value="{{ user.name.split(' ')[0] if user else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Last Name</label>
+                        <input type="text" id="lname" class="form-control" required
+                            value="{{ user.name.split(' ')[1] if user and ' ' in user.name else '' }}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Street Address</label>
+                    <input type="text" id="address" class="form-control" placeholder="House number and street name"
+                        required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">PIN Code</label>
+                        <input type="text" id="zip" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="checkout-section">
+                <h2 class="section-heading"><i class="fa-solid fa-credit-card"></i> Payment Method</h2>
+
+                <div class="payment-methods">
+                    <label class="payment-option active">
+                        <input type="radio" name="payment" value="card" checked>
+                        <i class="fa-regular fa-credit-card payment-icon"></i>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">Credit / Debit Card</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Secure payment via Stripe
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="upi">
+                        <i class="fa-solid fa-mobile-screen payment-icon"></i>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">UPI / Wallets</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Google Pay, PhonePe, Paytm
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <i class="fa-solid fa-money-bill-wave payment-icon"></i>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">Cash on Delivery</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Pay when you receive the
+                                order</div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Dummy Card Input (Visible only if card is selected) -->
+                <div id="card-details" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed #d6d3d1;">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry (MM/YY)</label>
+                            <input type="text" class="form-control" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" class="form-control" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-summary-container">
+            <div class="order-summary">
+                <h3
+                    style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem; display: inline-block;">
+                    Order Summary</h3>
+
+                {% for item in cart %}
+                <div class="summary-item">
+                    <div class="item-info">
+                        <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="" class="item-image">
+                        <div>
+                            <div class="item-name">{{ item.name }}</div>
+                            <div class="item-qty">Qty: {{ item.quantity }}</div>
+                        </div>
+                    </div>
+                    <div style="font-weight: 500;">₹{{ "%.2f"|format(item.price * item.quantity) }}</div>
+                </div>
+                {% endfor %}
+
+                <div class="totals">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span>₹{{ "%.2f"|format(total) }}</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping</span>
+                        <span>₹50.00</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total</span>
+                        <span>₹{{ "%.2f"|format(total + 50.00) }}</span>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('checkout') }}">
+                    <button type="submit" class="btn btn-primary btn-block"
+                        style="margin-top: 2rem; padding: 1rem; font-size: 1.1rem;">
+                        <i class="fa-solid fa-lock"></i> Place Order
+                    </button>
+                </form>
+                <p style="text-align: center; font-size: 0.8rem; color: var(--text-light); margin-top: 1rem;">
+                    Your payment information is processed securely.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple script to toggle active state of payment options
+    document.querySelectorAll('.payment-option input').forEach(input => {
+        input.addEventListener('change', function () {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+            this.closest('.payment-option').classList.add('active');
+
+            if (this.value === 'card') {
+                document.getElementById('card-details').style.display = 'block';
+            } else {
+                document.getElementById('card-details').style.display = 'none';
+            }
+        });
+    });
+</script>
+{% endblock %}

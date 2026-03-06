@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Cart - HomeMade Pickles & Snacks{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background-color: var(--primary-light);
+        padding: 3rem 0;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .cart-container {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 2rem;
+        margin-bottom: 5rem;
+    }
+
+    .cart-items {
+        background-color: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 2rem;
+        border: 1px solid #f5f5f4;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid #e7e5e4;
+        gap: 1.5rem;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .item-img {
+        width: 100px;
+        height: 100px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+    }
+
+    .item-details {
+        flex: 1;
+    }
+
+    .item-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .item-price {
+        color: var(--text-light);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .item-actions {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        border: 1px solid #d6d3d1;
+        border-radius: var(--radius-full);
+        overflow: hidden;
+    }
+
+    .quantity-btn {
+        background: none;
+        border: none;
+        padding: 0.25rem 0.75rem;
+        cursor: pointer;
+        color: var(--text-color);
+    }
+
+    .quantity-btn:hover {
+        background-color: var(--primary-light);
+    }
+
+    .quantity-input {
+        width: 40px;
+        text-align: center;
+        border: none;
+        font-weight: 600;
+        -moz-appearance: textfield;
+    }
+
+    .quantity-input::-webkit-outer-spin-button,
+    .quantity-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .item-total {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--primary-color);
+        min-width: 80px;
+        text-align: right;
+    }
+
+    .remove-btn {
+        color: var(--accent-color);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: var(--transition-fast);
+    }
+
+    .remove-btn:hover {
+        transform: scale(1.1);
+    }
+
+    .cart-summary {
+        background-color: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 2rem;
+        border: 1px solid #f5f5f4;
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+    }
+
+    .summary-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #e7e5e4;
+        padding-bottom: 1rem;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        color: var(--text-color);
+    }
+
+    .summary-row.total {
+        font-size: 1.25rem;
+        font-weight: 700;
+        border-top: 1px solid #e7e5e4;
+        padding-top: 1rem;
+        margin-top: 1rem;
+        color: var(--primary-color);
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 5rem 0;
+        grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+        .cart-container {
+            grid-template-columns: 1fr;
+        }
+
+        .cart-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .item-actions {
+            width: 100%;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .item-img {
+            width: 100%;
+            height: 200px;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Your Cart</h1>
+        <p>Review your selection before checkout.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="cart-container">
+        {% if cart %}
+        <div class="cart-items">
+            {% for item in cart %}
+            <div class="cart-item">
+                <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}"
+                    class="item-img">
+                <div class="item-details">
+                    <h3 class="item-title">{{ item.name }}</h3>
+                    <div class="item-price">₹{{ "%.2f"|format(item.price) }}</div>
+                </div>
+
+                <div class="item-actions">
+                    <div class="quantity-control">
+                        <span style="padding: 0 1rem; font-weight: bold;">Qty: {{ item.quantity }}</span>
+                    </div>
+                    <div class="item-total">
+                        ₹{{ "%.2f"|format(item.price * item.quantity) }}
+                    </div>
+                    <a href="{{ url_for('remove_from_cart', product_id=item.product_id) }}" class="remove-btn"
+                        title="Remove Item">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+            <h2 class="summary-title">Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹{{ "%.2f"|format(total) }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>₹50.00</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>₹{{ "%.2f"|format(total + 50.00) }}</span>
+            </div>
+
+            <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-block"
+                style="margin-top: 2rem; padding: 1rem; font-size: 1.1rem;">
+                Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{{ url_for('home') }}" class="btn btn-outline btn-block" style="margin-top: 1rem;">
+                Continue Shopping
+            </a>
+        </div>
+        {% else %}
+        <div class="empty-cart">
+            <i class="fa-solid fa-cart-shopping fa-4x" style="color: #d6d3d1; margin-bottom: 1.5rem;"></i>
+            <h2>Your cart is currently empty.</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">Looks like you haven't added anything to your cart
+                yet.</p>
+            <a href="{{ url_for('home') }}" class="btn btn-primary">Start Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

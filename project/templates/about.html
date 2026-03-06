@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - HomeMade Pickles & Snacks{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1596647901083-d3450e181d23?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+        padding: 5rem 0;
+        text-align: center;
+        color: white;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .about-section {
+        margin-bottom: 5rem;
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .about-img {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .about-content h2 {
+        font-size: 2.2rem;
+        color: var(--secondary-color);
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+    }
+
+    .about-content h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background-color: var(--primary-color);
+    }
+
+    .about-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .value-card {
+        text-align: center;
+        padding: 2.5rem;
+        background-color: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-med);
+        border: 1px solid #f5f5f4;
+    }
+
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-light);
+    }
+
+    .value-icon {
+        width: 70px;
+        height: 70px;
+        background-color: var(--primary-light);
+        color: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+</style>
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Our Story</h1>
+        <p>Preserving tradition, one jar at a time.</p>
+    </div>
+</div>
+
+<div class="container">
+    <section class="about-section">
+        <div class="about-grid">
+            <div>
+                <img src="{{ url_for('static', filename='images/making_pickles.jpg') }}" alt="Making pickles"
+                    class="about-img">
+            </div>
+            <div class="about-content">
+                <h2>The Origin of Taste</h2>
+                <p>
+                    Started in a small kitchen over three generations ago, "Taste the Best" began as a passionate
+                    endeavor by our grandmother to share her authentic, closely-guarded family recipes with neighbors
+                    and friends.
+                </p>
+                <p>
+                    What made her pickles so special wasn't just the carefully selected farm-fresh vegetables or the
+                    premium cuts of meat, but the age-old technique of sun-drying ingredients and slow-aging them in
+                    traditional ceramic jars (Bharanis).
+                </p>
+                <p>
+                    Today, we continue that legacy. Every jar of HomeMade Pickles & Snacks is crafted using those exact
+                    same methods, ensuring that you don't just eat a pickle, but you experience a piece of our heritage.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.2rem; color: var(--secondary-color);">Our Core Values</h2>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>100% Natural</h3>
+                <p style="color: var(--text-light); margin-top: 1rem;">We strictly refuse to use artificial colors,
+                    flavors, or chemical preservatives. Nature's way is the best way.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                <h3>Artisanal Crafting</h3>
+                <p style="color: var(--text-light); margin-top: 1rem;">From peeling garlic to mixing spices, our
+                    processes are hands-on, ensuring attention to detail at every step.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon"><i class="fa-solid fa-seedling"></i></div>
+                <h3>Local Sourcing</h3>
+                <p style="color: var(--text-light); margin-top: 1rem;">We partner directly with local farmers to get the
+                    freshest produce while supporting our community.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
