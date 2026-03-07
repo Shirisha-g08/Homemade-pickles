@@ -8,12 +8,12 @@ import datetime
 class DynamoDBManager:
     def __init__(self):
         # Initialize DynamoDB resource
-        self.dynamodb = boto3.resource('dynamodb', region_name='ap-south-1')
+        self.dynamodb = boto3.resource('dynamodb', region_name='us-east-1')
         
         # Initialize table definitions
-        self.users_table = self.dynamodb.Table('users')
+        self.users_table = self.dynamodb.Table('Users')
         self.cart_table = self.dynamodb.Table('cart')
-        self.orders_table = self.dynamodb.Table('orders')
+        self.orders_table = self.dynamodb.Table('Orders')
 
     # --- User Management ---
     def create_user(self, name, email, password):
